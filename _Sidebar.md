@@ -14,7 +14,7 @@
   2. [Configuration](Configuration)
 
 [Stems](Stems)
-  1. [Introduction](Introduction)
+  1. [Introduction](Stems-Intro)
   2. [Basics](Basics)
   3. [Auto mapping](Auto-mapping)
   4. [Identifiers](Identifiers)
