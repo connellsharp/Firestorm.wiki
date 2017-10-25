@@ -2,7 +2,7 @@
 
 ## HTTP Request
 
-We want to allow configure one or many versioning strategies on your API.
+We want to allow you to configure versioning strategies on your API.
 
 We'll allow all the _wrong ways_ described in this article: https://www.troyhunt.com/your-api-versioning-is-wrong-which-is/. And some other, even worse ways.
 
@@ -55,7 +55,9 @@ VersioningStrategy = new VersioningStrategy
 
 In Stems, we want to be able to deprecate fields and add new fields in specific versions.
 
-A new `Version` attribute can use parameters for the `ComparisonOperator` declared in `Firestorm.Core` and a string version number.
+A new `Version` attribute can use parameters for a `Comparison` enum and a string version number. The enum could be the `ComparisonOperator` declared in `Firestorm.Core`.
+
+Here's an example of splitting Name into FirstName and LastName if the client requests 1.1 or higher.
 
 ```csharp
 public class ArtistsStem : Stem<Artist>
@@ -65,11 +67,15 @@ public class ArtistsStem : Stem<Artist>
     public static int ID { get; }
 
     [Get("Name")]
-    [Version(ComparisonOperator.LessThan, "1.1")]
-    public static string OldName { get; }
+    [Version(Comparison.LessThan, "1.1")]
+    public static string Name { get; }
 
     [Get("Name")]
-    [Version(ComparisonOperator.GreaterThanOrEqual, "1.1")]
-    public static string NewName { get; }
+    [Version(Comparison.GreaterThanOrEqual, "1.1")]
+    public static string FirstName { get; }
+
+    [Get("Name")]
+    [Version(Comparison.GreaterThanOrEqual, "1.1")]
+    public static string LastName { get; }
 }
 ```
