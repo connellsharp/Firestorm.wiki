@@ -5,10 +5,6 @@
   4. [Solution architecture](Solution-architecture)
   5. [Packages](Packages)
 
-[Future Developments](Future-Developments)
-  1. [Versioning](Versioning)
-  2. [Pagination](Pagination)
-
 [Tutorials](Tutorials)
   1. [Installation](Installation)
   2. [Configuration](Configuration)
@@ -24,3 +20,7 @@
   8. [Best practices](Best-practices)
 
 [Roots](Roots)
+
+[Future Developments](Future-Developments)
+  1. [Versioning](Versioning)
+  2. [Pagination](Pagination)
