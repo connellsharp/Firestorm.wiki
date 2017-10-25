@@ -1,0 +1,9 @@
+- Remove private emails from commits :white_check_mark:
+- Depth :white_check_mark:
+- Icon :white_check_mark:
+- Future ideas documented enough
+    - Stem item type inheritance? Two stems one entity?
+- Something about wanting to 'lead' the project to xyz in the about section?
+- NuGet packages revision:
+   - `Firestorm.Versioning` to install `Firestorm.Endpoints.Versioning`, `Firestorm.Stems.Attrributes.Versioning`, etc.
+   - `Firestorm.EntityFramework` to install `Firestorm.Engine.EntityFramework` and `Firestorm.Stems.Roots.DataSource`

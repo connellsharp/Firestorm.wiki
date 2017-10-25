@@ -1,0 +1,26 @@
+[Documentation](Documentation)
+  1. [Introduction](Introduction)
+  2. [Aims](Aims)
+  3. [Solution architecture](Solution-architecture)
+  4. [Packages](Packages)
+  5. [Endpoints](Endpoints)
+
+[Future Developments](Future-Developments)
+  1. [Versioning](Versioning)
+  2. [Pagination](Pagination)
+
+[Tutorials](Tutorials)
+  1. [Installation](Installation)
+  2. [Configuration](Configuration)
+
+[Stems](Stems)
+  1. [Introduction](Introduction)
+  2. [Basics](Basics)
+  3. [Auto mapping](Auto-mapping)
+  4. [Identifiers](Identifiers)
+  5. [Authorization](Authorization)
+  6. [Substems](Substems)
+  7. [Dependency Injection](Dependency-Injection)
+  8. [Best practices](Best-practices)
+
+[Roots](Roots)
