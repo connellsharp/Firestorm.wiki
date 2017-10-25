@@ -1,9 +1,9 @@
 [Documentation]()
   1. [Introduction](Introduction)
   2. [Aims](Aims)
-  3. [Solution architecture](Solution-architecture)
-  4. [Packages](Packages)
-  5. [Endpoints](Endpoints)
+  3. [Endpoints](Endpoints)
+  4. [Solution architecture](Solution-architecture)
+  5. [Packages](Packages)
 
 [Future Developments](Future-Developments)
   1. [Versioning](Versioning)
