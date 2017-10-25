@@ -17,9 +17,8 @@
   5. [Authorization](Authorization)
   6. [Substems](Substems)
   7. [Dependency Injection](Dependency-Injection)
-  8. [Best practices](Best-practices)
-
-[Roots](Roots)
+  8. [Roots](Roots)
+  9. [Best practices](Best-practices)
 
 [Future Developments](Future-Developments)
   1. [Versioning](Versioning)
