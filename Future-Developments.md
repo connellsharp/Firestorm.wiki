@@ -3,8 +3,8 @@
 Features planned for future versions include:
 
 - Other data transfer formats such as XML and YAML.
-- [Pagination](/Future-Developments/Pagination) strategies using the `Link` header.
-- [API versioning](/Future-Developments/Versioning), to add/remove fields when the user specifies a version.
+- [Pagination](Pagination) strategies using the `Link` header.
+- [API versioning](Versioning), to add/remove fields when the user specifies a version.
 - Precondition attributes to define the `LastModifiedDate` and `ETag`.
 - Full Swagger documentation generated on the fly.
 - Test extensions to write better Unit Tests for your Stems.
