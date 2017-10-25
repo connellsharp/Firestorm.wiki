@@ -66,15 +66,12 @@ public class ArtistsStem : Stem<Artist>
     [Identifier]
     public static int ID { get; }
 
-    [Get("Name")]
     [Version(Comparison.LessThan, "1.1")]
     public static string Name { get; }
 
-    [Get("Name")]
     [Version(Comparison.GreaterThanOrEqual, "1.1")]
     public static string FirstName { get; }
 
-    [Get("Name")]
     [Version(Comparison.GreaterThanOrEqual, "1.1")]
     public static string LastName { get; }
 }
