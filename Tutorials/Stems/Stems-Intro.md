@@ -21,7 +21,7 @@ public class ArtistsStem : Stem<Artist>
     [Get, Set]
     public static string Name { get; }
 
-    [Get(DisplayFor.Hidden)]
+    [Get(Display.Hidden)]
     [Substem(typeof(AlbumSubstem))]
     public static ICollection<Album> Albums { get; }
 }
@@ -108,13 +108,13 @@ Add an album.
 ``` request
 POST /artists/123/albums
 {
-    "title": "Dividing by Zero"
+    "title": "Remixes"
 }
 ```
 ``` json
 201 Created
 {
-    id: 9476
+    "id": 9476
 }
 ```
 
