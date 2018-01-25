@@ -6,11 +6,8 @@
 
 [Endpoints](Endpoints)
   1. [Basic Requests](Basic-Requests)
+  2. [Configuration Object](Configuration-Object)
   2. [ASP.NET Core Startup](Core-Startup)
-
-[Tutorials](Tutorials)
-  1. [Installation](Installation)
-  2. [Configuration](Configuration)
 
 [Stems](Stems)
   1. [Introduction](Stems-Intro)
@@ -26,6 +23,9 @@
 [Fluent](Fluent)
   1. [Introduction](Fluent-Intro)
   2. [Builder API](Builder-API)
+
+[Tutorials](Tutorials)
+  1. [Installation](Installation)
 
 [Future Developments](Future-Developments)
   1. [Versioning](Versioning)
