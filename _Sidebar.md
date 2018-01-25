@@ -1,9 +1,12 @@
 [Documentation]()
   1. [Introduction](Introduction)
   2. [Aims](Aims)
-  3. [Endpoints](Endpoints)
   4. [Solution architecture](Solution-architecture)
   5. [Packages](Packages)
+
+[Endpoints](Endpoints)
+  1. [Basic Requests](Basic-Requests)
+  2. [ASP.NET Core Startup](Core-Startup)
 
 [Tutorials](Tutorials)
   1. [Installation](Installation)
