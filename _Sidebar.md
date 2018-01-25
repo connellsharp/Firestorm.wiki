@@ -20,6 +20,10 @@
   8. [Roots](Roots)
   9. [Best practices](Best-practices)
 
+[Fluent](Fluent)
+  1. [Introduction](Fluent-Intro)
+  2. [Builder API](Builder-API)
+
 [Future Developments](Future-Developments)
   1. [Versioning](Versioning)
   2. [Pagination](Pagination)
