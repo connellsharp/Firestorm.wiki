@@ -1,14 +1,14 @@
-# Getting started with Firestorm Fluent API with ASP.NET Core and Entity Framework Core
+# Getting started with Firestorm Fluent API, ASP.<span>NET Core and Entity Framework Core
 
 This tutorial sets up the most basic Firestorm REST API.
 
 ## Start new ASP.<span>NET Core Web Application
 
-Open Visual Studio and create a new ASP.NET Core C# web application. In our example, we'll call it *Hollywood*.
+Open Visual Studio and create a new ASP.<span>NET Core C# web application. In our example, we'll call it *Hollywood*.
 
 1. Go to **File > New > Project**
 2. From the left pane, select **Installed > Visual C# > Web**
-3. Select **ASP.NET Core Web Application**
+3. Select **ASP.<span>NET Core Web Application**
 4. Enter **Hollywood** and click **OK**.
 
 ![image.png](Tutorials/image-e22e1056-1590-4024-bf7f-7f79e0a727ac.png)
@@ -125,7 +125,7 @@ PM> Install-Package Firestorm.Fluent.All
 
 Very similarly to EF Core, the Firestorm Fluent API is driven by single context class.
 
-1. In your Contexts folder, create a new C# file named **HollywoodApiContext.cs** and replace the contents with the following code:
+2. In your Contexts folder, create a new C# file named **HollywoodApiContext.cs** and replace the contents with the following code:
 
 ```csharp
 using Firestorm.Fluent;
@@ -163,6 +163,7 @@ using Firestorm.Extensions.AspNetCore;
 using Hollywood.Contexts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Hollywood
@@ -171,8 +172,7 @@ namespace Hollywood
     {
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddEntityFrameworkSqlServer()
-                .AddDbContext<HollywoodDbContext>();
+            services.AddDbContext<HollywoodDbContext>(o => o.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=Hollywood;Trusted_Connection=True;MultipleActiveResultSets=true"));
 
             services.AddFirestorm()
                 .AddFluent<HollywoodApiContext>()
@@ -190,8 +190,44 @@ namespace Hollywood
 }
 ```
 
+*Note: here we have hardcoded a localdb connection string into the Startup.cs file. In a real application, you would get the connection string from `appsettings.json` using the [ASP.NET Core configuration system](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/index?tabs=basicconfiguration).
+
 ## Use your REST API
 
 And **that's it!** You now have a REST API you can start sending requests to.
 
-*TODO Complete tutorial....*
+*TODO: EnsureCreated() and AllowWrite()*
+
+1. Add your first item.
+
+```http
+POST /films HTTP/1.1
+
+{
+    "Name": "The best film",
+    "ReleaseDate": "2018-02-06",
+    "Rating": 10
+}
+
+
+HTTP/1.1 201 Created
+```
+
+2. Retrieve that item
+
+```http
+GET /films HTTP/1.1
+
+HTTP/1.1 200 OK
+
+[
+    {
+        "Id": 1,
+        "Name": "The best film",
+        "ReleaseDate": "2018-02-06T00:00:00",
+        "Rating": 10,
+        "Characters": []
+    }
+]
+```
+
