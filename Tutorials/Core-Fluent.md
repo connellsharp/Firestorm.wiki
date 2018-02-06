@@ -11,13 +11,13 @@ Open Visual Studio and create a new ASP.NET Core C# web application. In our exam
 3. Select **ASP.NET Core Web Application**
 4. Enter **Hollywood** and click **OK**.
 
-![image.png](../Tutorials/image-e22e1056-1590-4024-bf7f-7f79e0a727ac.png)
+![image.png](Tutorials/image-e22e1056-1590-4024-bf7f-7f79e0a727ac.png)
 
 5. On the next window, select **Empty**
 6. Make sure Authentication is set to **No Authentication**.
 7. Click **OK**.
 
-![image.png](../Tutorials/image-f38d1338-bfd7-4386-ab90-8f13a68333db.png)
+![image.png](Tutorials/image-f38d1338-bfd7-4386-ab90-8f13a68333db.png)
 
 ## Create your models
 
