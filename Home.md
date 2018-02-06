@@ -1,9 +1,16 @@
-## Firestorm Documentation
+## Documentation
 
-The documentation is a little sparse, but it's a work in progress...
+The documentation lives [in the repository](https://github.com/connellw/Firestorm/tree/master/docs). This allows the docs to match the versioning and branching of the codebase.
 
-- [Introduction](Introduction) - What is Firestorm, what is it for?
-- [Aims](Aims) - What is Firestorm trying to achieve and what will be included in future releases?
-- [Endpoint Examples](Endpoints) - What do Firestorm APIs generally look like?
-- [Solution Architecture](Solution-Architecture) - How is Firestorm built?
-- [NuGet Packages](Packages) - Where can I install Firestorm?
+The master branch documentation is hosted [here](https://firestorm.readthedocs.org).
+
+## Wiki
+
+The wiki is still the home of other things.
+
+[Tutorials](Tutorials) - Learn how to use Firestorm by building a sample application yourself.
+  1. [ASP.NET Core, EF Core and the Fluent API](Core-Fluent)
+
+[Future Developments](Future-Developments) - Features we plan to include in future version of Firestorm.
+  1. [Versioning](Versioning)
+  2. [Pagination](Pagination)
