@@ -1,0 +1,197 @@
+# Getting started with Firestorm Fluent API with ASP.NET Core and Entity Framework Core
+
+This tutorial sets up the most basic Firestorm REST API.
+
+## Start new ASP.<span>NET Core Web Application
+
+Open Visual Studio and create a new ASP.NET Core C# web application. In our example, we'll call it *Hollywood*.
+
+1. Go to **File > New > Project**
+2. From the left pane, select **Installed > Visual C# > Web**
+3. Select **ASP.NET Core Web Application**
+4. Enter **Hollywood** and click **OK**.
+
+![image.png](image-e22e1056-1590-4024-bf7f-7f79e0a727ac.png)
+
+5. On the next window, select **Empty**
+6. Make sure Authentication is set to **No Authentication**.
+7. Click **OK**.
+
+![image.png](image-f38d1338-bfd7-4386-ab90-8f13a68333db.png)
+
+## Create your models
+
+1. Create a new folder called **Models** in your project root.
+
+2. Create a new C# class file in the Models folder called **Film.cs** and replace it's contents with the following code.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+namespace Hollywood.Models
+{
+    public class Film
+    {
+        public int Id { get; set; }
+
+        public string Name { get; set; }
+
+        public DateTime ReleaseDate { get; set; }
+
+        public float Rating { get; set; }
+
+        public ICollection<Character> Characters { get; set; }
+    }
+}
+
+```
+
+4. Create a new C# class file in the Models folder called **Character.cs** with the following code.
+
+```csharp
+namespace Hollywood.Models
+{
+    public class Character
+    {
+        public int Id { get; set; }
+
+        public string Name { get; set; }
+
+        public Film Film { get; set; }
+
+        public Actor Actor { get; set; }
+    }
+}
+```
+
+5. And finally, create the **Actor.cs** model with the following code.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+namespace Hollywood.Models
+{
+    public class Actor
+    {
+        public int Id { get; set; }
+
+        public string Name { get; set; }
+
+        public ICollection<Character> Characters { get; set; }
+    }
+}
+```
+
+## Setup Entity Framework Core Context
+
+Once your models are created, you can setup your `DbContext`.
+
+*If you are not already familiar with Entity Framework Core, it may be helpful to read [this tutorial](https://docs.microsoft.com/en-us/aspnet/core/data/ef-mvc/intro).*
+
+This tutorial uses SQL Server, and the `Microsoft.EntityFrameworkCore.SqlServer` NuGet package. This package is included in `Microsoft.AspNetCore.All` so you don't have to install it.
+
+1. Create a new folder called **Contexts** in your project root.
+
+2. Create a new C# file named **HollywoodDbContext.cs** and replace the contents with the following code:
+
+```csharp
+using Hollywood.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace Hollywood.Contexts
+{
+    public class HollywoodDbContext : DbContext
+    {
+        public HollywoodContext(DbContextOptions<HollywoodContext> options) : base(options)
+        {
+        }
+
+        public DbSet<Film> Films { get; set; }
+        public DbSet<Character> Characters { get; set; }
+        public DbSet<Actor> Actors { get; set; }
+    }
+}
+```
+
+## Setup Firestorm Fluent API Context
+
+1. Install the Firestorm Fluent NuGet package.
+
+```
+PM> Install-Package Firestorm.Fluent.All
+```
+
+Very similarly to EF Core, the Firestorm Fluent API is driven by single context class.
+
+1. In your Contexts folder, create a new C# file named **HollywoodApiContext.cs** and replace the contents with the following code:
+
+```csharp
+using Firestorm.Fluent;
+using Hollywood.Models;
+
+namespace Hollywood.Contexts
+{
+    public class HollywoodApiContext : ApiContext
+    {
+        public ApiRoot<Film> Films { get; set; }
+        public ApiRoot<Character> Characters { get; set; }
+        public ApiRoot<Actor> Actors { get; set; }
+    }
+}
+```
+
+## Configure both in your Startup.cs
+
+Entity Framework Core and the Firestorm Fluent API both need configuring in your `Startup.cs`.
+
+1. Install the ASP.<span>NET Core Extensions NuGet package.
+
+```
+PM> Install-Package Firestorm.Extensions.AspNetCore
+```
+
+Now you need to configure the Fluent and EntityFramework services in your Startup.
+
+2. Replace your **Startup.cs** file with the following code.
+
+```csharp
+using Firestorm.AspNetCore2;
+using Firestorm.AspNetCore2.Middleware;
+using Firestorm.Extensions.AspNetCore;
+using Hollywood.Contexts;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Hollywood
+{
+    public class Startup
+    {
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddEntityFrameworkSqlServer()
+                .AddDbContext<HollywoodDbContext>();
+
+            services.AddFirestorm()
+                .AddFluent<HollywoodApiContext>()
+                .AddEntityFramework<HollywoodDbContext>();
+        }
+        
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            if (env.IsDevelopment())
+                app.UseDeveloperExceptionPage();
+
+            app.UseFirestorm();
+        }
+    }
+}
+```
+
+## Use your REST API
+
+And **that's it!** You now have a REST API you can start sending requests to.
+
+*TODO Complete tutorial....*
