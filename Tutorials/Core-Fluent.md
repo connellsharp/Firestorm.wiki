@@ -2,6 +2,8 @@
 
 This tutorial sets up the most basic Firestorm REST API.
 
+In just a few minutes, we'll have created a new relational database and a fully-featured REST API.
+
 ## Start new ASP.<span>NET Core Web Application
 
 Open Visual Studio and create a new ASP.<span>NET Core C# web application. In our example, we'll call it *Hollywood*.
@@ -104,7 +106,7 @@ namespace Hollywood.Contexts
 {
     public class HollywoodDbContext : DbContext
     {
-        public HollywoodContext(DbContextOptions<HollywoodContext> options) : base(options)
+        public HollywoodDbContext(DbContextOptions<HollywoodDbContext> options) : base(options)
         {
         }
 
@@ -135,12 +137,19 @@ namespace Hollywood.Contexts
 {
     public class HollywoodApiContext : ApiContext
     {
+        public HollywoodApiContext()
+        {
+            Options.RootConfiguration.AllowWrite = true;
+        }
+
         public ApiRoot<Film> Films { get; set; }
         public ApiRoot<Character> Characters { get; set; }
         public ApiRoot<Actor> Actors { get; set; }
     }
 }
 ```
+
+The `AllowWrite` option allows `PUT` and `POST` requests to make changes to the data. In this example there is no authorisation, but a real application must ensure the user has permissions to do this.
 
 ## Configure both in your Startup.cs
 
@@ -158,7 +167,6 @@ Now you need to configure the Fluent and EntityFramework services in your Startu
 
 ```csharp
 using Firestorm.AspNetCore2;
-using Firestorm.AspNetCore2.Middleware;
 using Firestorm.Extensions.AspNetCore;
 using Hollywood.Contexts;
 using Microsoft.AspNetCore.Builder;
@@ -172,13 +180,14 @@ namespace Hollywood
     {
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddDbContext<HollywoodDbContext>(o => o.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=Hollywood;Trusted_Connection=True;MultipleActiveResultSets=true"));
+            services.AddDbContext<HollywoodDbContext>(
+                o => o.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=Hollywood;Trusted_Connection=True;MultipleActiveResultSets=true"));
 
             services.AddFirestorm()
                 .AddFluent<HollywoodApiContext>()
-                .AddEntityFramework<HollywoodDbContext>();
+                .AddEntityFramework<HollywoodDbContext>(o => o.EnsureCreatedOnRequest = true);
         }
-        
+
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
             if (env.IsDevelopment())
@@ -190,18 +199,18 @@ namespace Hollywood
 }
 ```
 
-*Note: here we have hardcoded a localdb connection string into the Startup.cs file. In a real application, you would get the connection string from `appsettings.json` using the [ASP.NET Core configuration system](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/index?tabs=basicconfiguration).
+Here we have hardcoded a localdb connection string into the Startup.cs file. In a real application, you would get the connection string from `appsettings.json` using the [ASP.NET Core configuration system](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/index?tabs=basicconfiguration).
+
+We've also used `EnsureCreatedOnRequest` for this example, which creates the local database if it does not already exist. This wouldn't be used in production.
 
 ## Use your REST API
 
 And **that's it!** You now have a REST API you can start sending requests to.
 
-*TODO: EnsureCreated() and AllowWrite()*
-
 1. Add your first item.
 
 ```http
-POST /films HTTP/1.1
+POST /Films HTTP/1.1
 
 {
     "Name": "The best film",
@@ -216,7 +225,7 @@ HTTP/1.1 201 Created
 2. Retrieve that item
 
 ```http
-GET /films HTTP/1.1
+GET /Films HTTP/1.1
 
 HTTP/1.1 200 OK
 
