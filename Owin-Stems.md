@@ -8,6 +8,14 @@ We will hook onto an existing application built with Web API 2.0 and Entity Fram
 
 Clone the [BookService GitHub repository](https://github.com/MikeWasson/BookService) and open the solution.
 
+## Add Firestorm packages
+
+```nuget
+PM> Install-Package Firestorm.AspNetWebApi2
+PM> Install-Package Firestorm.Stems.All
+PM> Install-Package Firestorm.EntityFramework6
+```
+
 ## Add Firestorm to the Web API config
 
 1. Open **App_Start/WebApiConfig.cs**
