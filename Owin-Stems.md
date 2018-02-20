@@ -1,4 +1,4 @@
-# Adding Firestorm Stems to an existing ASP.NET application with Entity Framework
+# Adding Firestorm Stems to an existing ASP<span/>.NET application with Entity Framework
 
 This tutorial sets up a simple REST API using Stems.
 
@@ -6,7 +6,8 @@ We will hook onto an existing application built with Web API 2.0 and Entity Fram
 
 ## Clone the BookService repository
 
-Clone the [BookService GitHub repository](https://github.com/MikeWasson/BookService) and open the solution.
+1. Clone the [BookService GitHub repository](https://github.com/MikeWasson/BookService) and open the solution.
+2. Run the Entity Framework Migrations from the tutorial.
 
 ## Add Firestorm packages
 
@@ -67,19 +68,21 @@ namespace BookService
 3. Replace the contents of the file with the following code.
 
 ```csharp
-using System;
-using System.Collections.Generic;
+using BookService.Models;
+using Firestorm.Stems;
+using Firestorm.Stems.Attributes.Basic.Attributes;
+using Firestorm.Stems.Roots.DataSource;
 
 namespace BookService.Stems
 {
     [DataSourceRoot]
-    public class AuthorsStem
+    public class AuthorsStem : Stem<Author>
     {
         [Identifier, Get]
-        public int Id { get; set; }
+        public static int Id { get; set; }
 
         [Get, Set]
-        public string Name { get; set; }
+        public static string Name { get; set; }
     }
 }
 ```
@@ -88,31 +91,41 @@ namespace BookService.Stems
 5. Replace the contents of the file with the following code.
 
 ```csharp
-using System;
-using System.Collections.Generic;
+using Firestorm.Stems;
+using Firestorm.Stems.Attributes.Basic.Attributes;
+using Firestorm.Stems.Attributes.Definitions;
+using Firestorm.Stems.Roots.DataSource;
 
 namespace BookService.Stems
 {
     [DataSourceRoot]
-    public class BooksStem
+    public class BooksStem : Stem<Book>
     {
         [Identifier, Get(Display.Nested)]
-        public int Id { get; set; }
+        public static int Id { get; set; }
 
         [Get(Display.Nested), Set]
-        public string Title { get; set; }
+        public static string Title { get; set; }
+
+        [Set]
+        public static int AuthorId { get; set; }
 
         [Get(Display.Nested)]
-        public Expression<Func<Book, string>> AuthorName => b => b.Author.Name;
+        public static Expression<Func<Book, string>> AuthorName => b => b.Author.Name;
 
         [Get, Set]
-        public int Year { get; set; }
+        public static int Year { get; set; }
 
         [Get, Set]
-        public int Price { get; set; }
+        public static decimal Price { get; set; }
 
         [Get, Set]
-        public string Genre { get; set; }
+        public static string Genre { get; set; }
+
+        public override bool CanAddItem()
+        {
+            return true;
+        }
     }
 }
 ```
