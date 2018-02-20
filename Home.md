@@ -10,7 +10,8 @@ The wiki is still the home of other things.
 
 [Tutorials](Tutorials) - Learn how to use Firestorm by building a sample application yourself.
   - [ASP.NET Core, EF Core and the Fluent API](Core-Fluent)
-  - [OWIN, EF6 and Stems](Owin-Stems)
+  - [Adding Firestorm Stems to ASP.NET Web API 2.0 and Entity Framework 6](Owin-Stems)
+  - [Self-hosted OWIN In-Memory Mock API with Fluent API](Owin-Memory-Mock)
 
 [Future Developments](Future-Developments) - Features we plan to include in future version of Firestorm.
   - [Versioning](Versioning)
