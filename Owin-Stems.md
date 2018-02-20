@@ -35,18 +35,18 @@ namespace BookService
                 routeTemplate: "api/{controller}/{id}",
                 defaults: new { id = RouteParameter.Optional }
             );
-			
-			// Firestorm
-			config.SetupFirestorm("rest", new FirestormConfiguration {
-			    EndpointConfiguration = new RestEndpointConfiguration {
-				    NamingConventionSwitcher = new VoidNamingConventionSwitcher()
-				},
-			    StartResourceFactory = new StemsStartResourceFactory {
-				    RootFactory = new DataSourceRootFactory {
-					    DataSource = new EntityFrameworkDataSource<BookServiceContext>()
-					}
-				}
-			});
+            
+            // Firestorm
+            config.SetupFirestorm("rest", new FirestormConfiguration {
+                EndpointConfiguration = new RestEndpointConfiguration {
+                    NamingConventionSwitcher = new VoidNamingConventionSwitcher()
+                },
+                StartResourceFactory = new StemsStartResourceFactory {
+                    RootFactory = new DataSourceRootFactory {
+                        DataSource = new EntityFrameworkDataSource<BookServiceContext>()
+                    }
+                }
+            });
         }
     }
 }
@@ -67,10 +67,10 @@ namespace BookService.Stems
     [DataSourceRoot]
     public class AuthorsStem
     {
-	    [Identifier, Get]
+        [Identifier, Get]
         public int Id { get; set; }
 
-	    [Get, Set]
+        [Get, Set]
         public string Name { get; set; }
     }
 }
@@ -88,22 +88,22 @@ namespace BookService.Stems
     [DataSourceRoot]
     public class BooksStem
     {
-	    [Identifier, Get(Display.Nested)]
+        [Identifier, Get(Display.Nested)]
         public int Id { get; set; }
 
-	    [Get(Display.Nested), Set]
+        [Get(Display.Nested), Set]
         public string Title { get; set; }
 
-	    [Get(Display.Nested)]
+        [Get(Display.Nested)]
         public Expression<Func<Book, string>> AuthorName => b => b.Author.Name;
 
-	    [Get, Set]
+        [Get, Set]
         public int Year { get; set; }
 
-	    [Get, Set]
+        [Get, Set]
         public int Price { get; set; }
 
-	    [Get, Set]
+        [Get, Set]
         public string Genre { get; set; }
     }
 }
