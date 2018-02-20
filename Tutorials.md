@@ -1,8 +1,6 @@
-# Firestorm Stems Tutorial
+# Firestorm Tutorials
 
-Creating Firestorm APIs is made easy with Stems. This tutorial shows you how.
-
-- [Installation](/Tutorials/Installation) - Install Firestorm NuGet packages relevant to your solution.
-- [Configuration](/Tutorials/Configuration) - Guide explaining the possible configuration properties.
-- [Stems](/Tutorials/Stems) - Stat coding your Stems.
-- [Roots](/Tutorials/Roots) - Feed your stems with some starting queryables.
+[Tutorials](Tutorials) - Learn how to use Firestorm by building a sample application yourself.
+  - [ASP.NET Core, EF Core and the Fluent API](Core-Fluent)
+  - [Adding Firestorm Stems to ASP.NET Web API 2.0 and Entity Framework 6](WebApi-Stems)
+  - [Self-hosted OWIN In-Memory Mock API with Fluent API](Owin-Memory-Mock)
