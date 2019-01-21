@@ -13,7 +13,7 @@ We will hook onto an existing application built with Web API 2.0 and Entity Fram
 
 ```nuget
 PM> Install-Package Firestorm.AspNetWebApi2
-PM> Install-Package Firestorm.Stems.All
+PM> Install-Package Firestorm.Stems
 PM> Install-Package Firestorm.EntityFramework6
 ```
 
@@ -46,16 +46,11 @@ namespace BookService
             );
             
             // Firestorm
-            config.SetupFirestorm("rest", new FirestormConfiguration {
-                EndpointConfiguration = new RestEndpointConfiguration {
-                    NamingConventionSwitcher = new VoidNamingConventionSwitcher()
-                },
-                StartResourceFactory = new StemsStartResourceFactory {
-                    RootFactory = new DataSourceRootFactory {
-                        DataSource = new EntityFrameworkDataSource<BookServiceContext>()
-                    }
-                }
-            });
+            config.SetupFirestorm("api2", o => o
+                .AddEndpoints()
+                .AddStems()
+                .AddEntityFramework<BookServiceContext>()
+            );
         }
     }
 }
@@ -121,11 +116,6 @@ namespace BookService.Stems
 
         [Get, Set]
         public static string Genre { get; set; }
-
-        public override bool CanAddItem()
-        {
-            return true;
-        }
     }
 }
 ```
@@ -136,14 +126,14 @@ These Stems will do the same thing as the `BooksController`, `AuthorsController`
 
 Now you can use Firestorm instead of the Web API controllers.
 
-We currently have both APIs running under different URLs. Firestorm is running under `/rest/`, so let's just switch the roots in the JavaScript.
+We currently have both APIs running under different URLs. Firestorm is running under `/api2/`, so let's just switch the roots in the JavaScript.
 
 1. Open **Scripts/app.js**.
 2. Replace the `Uri` variables defined near the top with the Firestorm versions.
 
 ```js
-    var booksUri = '/rest/books/';
-    var authorsUri = '/rest/authors/';
+    var booksUri = '/api2/books/';
+    var authorsUri = '/api2/authors/';
 ```
 
 ## Run your solution
