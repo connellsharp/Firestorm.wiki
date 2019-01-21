@@ -122,7 +122,7 @@ namespace Hollywood.Contexts
 1. Install the Firestorm Fluent NuGet package.
 
 ```
-PM> Install-Package Firestorm.Fluent.All
+PM> Install-Package Firestorm.Fluent
 ```
 
 Very similarly to EF Core, the Firestorm Fluent API is driven by single context class.
@@ -155,10 +155,12 @@ The `AllowWrite` option allows `PUT` and `POST` requests to make changes to the 
 
 Entity Framework Core and the Firestorm Fluent API both need configuring in your `Startup.cs`.
 
-1. Install the ASP.<span>NET Core Extensions NuGet package.
+1. Install the Firestorm packages required for ASP.<span>NET Core and Entity Framework Core.
 
 ```
-PM> Install-Package Firestorm.Extensions.AspNetCore
+PM> Install-Package Firestorm.Endpoints
+PM> Install-Package Firestorm.AspNetCore2
+PM> Install-Package Firestorm.EntityFrameworkCore2
 ```
 
 Now you need to configure the Fluent and EntityFramework services in your Startup.
@@ -167,7 +169,8 @@ Now you need to configure the Fluent and EntityFramework services in your Startu
 
 ```csharp
 using Firestorm.AspNetCore2;
-using Firestorm.Extensions.AspNetCore;
+using Firestorm.Endpoints;
+using Firestorm.EntityFrameworkCore2;
 using Hollywood.Contexts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -184,6 +187,7 @@ namespace Hollywood
                 o => o.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=Hollywood;Trusted_Connection=True;MultipleActiveResultSets=true"));
 
             services.AddFirestorm()
+                .AddEndpoints()
                 .AddFluent<HollywoodApiContext>()
                 .AddEntityFramework<HollywoodDbContext>(o => o.EnsureCreatedOnRequest = true);
         }
